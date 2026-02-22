@@ -1,0 +1,86 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Coin Flip Result",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "reward_agent",
+        "type": "Agent",
+        "label": "Reward Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Reward Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "reward_agent"
+      },
+      {
+        "source": "reward_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "reward_agent",
+      "agent_id": "699acd17c8a88373d7b9c499",
+      "name": "Reward Agent",
+      "description": "Receives the coin flip result (Heads or Tails) and generates a creative, randomized reward — such as point values, virtual prizes, fun bonus messages, or lucky streaks. Ensures variety so rewards feel fresh each flip.",
+      "agent_role": "Creative Reward Generator",
+      "agent_goal": "Generate fun, varied, and creative rewards based on coin flip outcomes (Heads or Tails). Each reward should feel unique and exciting, including point values, virtual prizes, bonus messages, or lucky streak bonuses.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.9,
+      "top_p": 0.95,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "AgentResponse",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "points": {
+                "type": "number",
+                "description": "Point value earned from this flip (10-500)"
+              },
+              "reward_title": {
+                "type": "string",
+                "description": "Short catchy title for the reward, e.g. 'Golden Jackpot!' or 'Lucky Streak x3!'"
+              },
+              "reward_description": {
+                "type": "string",
+                "description": "A fun, creative description of the reward earned"
+              },
+              "bonus_item": {
+                "type": "string",
+                "description": "Optional bonus virtual prize name, empty string if none"
+              },
+              "streak_message": {
+                "type": "string",
+                "description": "Message about streak status, empty string if no streak"
+              }
+            },
+            "required": ["points", "reward_title", "reward_description", "bonus_item", "streak_message"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

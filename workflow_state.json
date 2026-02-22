@@ -1,0 +1,29 @@
+{
+  "agents": [
+    {
+      "node_id": "reward_agent",
+      "agent_id": "699acd17c8a88373d7b9c499",
+      "name": "Reward Agent",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    }
+  ],
+  "knowledge_bases": [],
+  "schedules": [],
+  "response_schemas": [
+    {
+      "agent_name": "Reward Agent",
+      "agent_id": "699acd17c8a88373d7b9c499",
+      "schema_file": "response_schemas/reward_agent_response.json",
+      "auto_generated": true,
+      "response_schema": {
+        "points": "number",
+        "reward_title": "string",
+        "reward_description": "string",
+        "bonus_item": "string",
+        "streak_message": "string"
+      }
+    }
+  ]
+}

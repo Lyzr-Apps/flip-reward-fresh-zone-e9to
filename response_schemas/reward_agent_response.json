@@ -1,0 +1,22 @@
+{
+  "agent_name": "Reward Agent",
+  "agent_id": "699acd17c8a88373d7b9c499",
+  "description": "Receives the coin flip result (Heads or Tails) and generates a creative, randomized reward \u2014 such as point values, virtual prizes, fun bonus messages, or lucky streaks. Ensures variety so rewards feel fresh each flip.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "points": "number",
+    "reward_title": "string",
+    "reward_description": "string",
+    "bonus_item": "string",
+    "streak_message": "string"
+  },
+  "example_response": {
+    "points": 0,
+    "reward_title": "Short catchy title for the reward, e.g. 'Golden Jackpot!' or 'Lucky Streak x3!'",
+    "reward_description": "A fun, creative description of the reward earned",
+    "bonus_item": "Optional bonus virtual prize name, empty string if none",
+    "streak_message": "Message about streak status, empty string if no streak"
+  }
+}
